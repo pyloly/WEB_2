@@ -1,0 +1,571 @@
+/* =====================================================
+   ЦВЕТА И ШРИФТЫ
+   Все цвета лежат здесь, в одном месте. Поменяешь здесь —
+   поменяется на всём сайте.
+   ===================================================== */
+:root {
+  --ink: #2b2150;            /* тёмный цвет текста */
+  --muted: #7b6da3;          /* приглушённый цвет текста */
+  --pink: #ff6fa8;
+  --violet: #8b6cf6;
+
+  --page-1: #ffe2f0;         /* фон страницы: сверху розовый... */
+  --page-2: #e9defc;         /* ...посередине сиреневый... */
+  --page-3: #cde9ff;         /* ...внизу голубой */
+
+  --blob-pink: #f7a1d0;      /* большие размытые пятна на фоне */
+  --blob-violet: #c7a6f6;
+  --blob-blue: #9ddbff;
+  --blob-opacity: 0.75;
+
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-line: rgba(255, 255, 255, 0.95);
+  --soft-bg: rgba(255, 255, 255, 0.68);   /* маленькие карточки и плашки */
+  --field-bg: #ffffff;                    /* белые поля с суммой */
+  --pill-bg: #f1ebff;                     /* плашка выбора валюты */
+  --menu-bg: #ffffff;
+  --line: rgba(139, 108, 246, 0.22);
+  --shadow: 0 24px 60px rgba(139, 108, 246, 0.22);
+
+  --green: #17936a;  --green-bg: #d4f5e8;
+  --red: #d63b6c;    --red-bg: #ffdce8;
+  --yellow: #a87100; --yellow-bg: #ffefc4;
+  --error-box-bg: rgba(255, 214, 228, 0.7);
+  --error-box-line: #ffb3cb;
+  --error-text: #a35a76;
+
+  --skeleton-1: #efe8fb;
+  --skeleton-2: #fbf8ff;
+
+  --font-text: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-title: 'Rubik', 'Nunito', system-ui, sans-serif;
+}
+
+/* Тёмная тема: просто другие значения тех же цветов */
+body.dark {
+  --ink: #f3eeff;
+  --muted: #b4a8da;
+  --page-1: #1b1238;
+  --page-2: #251a4d;
+  --page-3: #14284a;
+  --blob-pink: #c0408f;
+  --blob-violet: #6b3fd0;
+  --blob-blue: #2a6bc0;
+  --blob-opacity: 0.45;
+  --card-bg: rgba(38, 28, 78, 0.72);
+  --card-line: rgba(255, 255, 255, 0.12);
+  --soft-bg: rgba(255, 255, 255, 0.07);
+  --field-bg: rgba(255, 255, 255, 0.07);
+  --pill-bg: rgba(255, 255, 255, 0.12);
+  --menu-bg: #2a2058;
+  --line: rgba(255, 255, 255, 0.16);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  --green-bg: rgba(60, 220, 160, 0.18);  --green: #6ff0c0;
+  --red-bg: rgba(255, 93, 143, 0.2);     --red: #ff8fb3;
+  --yellow-bg: rgba(255, 201, 77, 0.2);  --yellow: #ffd87a;
+  --error-box-bg: rgba(255, 93, 143, 0.15);
+  --error-box-line: rgba(255, 143, 179, 0.5);
+  --error-text: #ffb3cb;
+  --skeleton-1: rgba(255, 255, 255, 0.08);
+  --skeleton-2: rgba(255, 255, 255, 0.2);
+}
+
+/* =====================================================
+   ОБЩЕЕ
+   ===================================================== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; }
+
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--page-1) 0%, var(--page-2) 52%, var(--page-3) 100%);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+/* ---------- Украшения: пятна, звёздочки, лепестки ---------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: var(--blob-opacity);
+  pointer-events: none;
+}
+.blob-pink   { width: 520px; height: 520px; left: -170px;  top: 360px; background: var(--blob-pink); }
+.blob-violet { width: 560px; height: 560px; right: -170px; top: 10px;  background: var(--blob-violet); }
+.blob-blue   { width: 620px; height: 620px; right: -140px; top: 560px; background: var(--blob-blue); }
+
+.sparkle {
+  position: absolute;
+  z-index: 1;
+  color: #ffc94d;
+  font-size: 20px;
+  pointer-events: none;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+.sparkle.violet { color: #a78bfa; font-size: 14px; }
+
+.petal {
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 14px;
+  background: #ffb6d5;
+  border-radius: 80% 0 80% 0;
+  opacity: 0.8;
+  pointer-events: none;
+  transform: rotate(var(--turn, 0deg));
+  animation: sway 7s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.8); }
+}
+@keyframes sway {
+  0%, 100% { transform: translateY(0)    rotate(var(--turn, 0deg)); }
+  50%      { transform: translateY(14px) rotate(calc(var(--turn, 0deg) + 25deg)); }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   ШАПКА
+   ===================================================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 26px;
+  padding-bottom: 10px;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.logo-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+  box-shadow: 0 8px 18px rgba(139, 108, 246, 0.35);
+}
+.logo strong { display: block; font: 700 18px/1.1 var(--font-title); }
+.logo small  { display: block; font-size: 9px; font-weight: 800; color: var(--pink); letter-spacing: 0.3px; }
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+.pill-btn, .round-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--card-line);
+  background: var(--soft-bg);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(139, 108, 246, 0.12);
+}
+.pill-btn  { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.round-btn { width: 36px; height: 36px; border-radius: 50%; }
+.icon-sun { display: none; }
+body.dark .icon-sun  { display: block; }
+body.dark .icon-moon { display: none; }
+
+/* =====================================================
+   ГЛАВНЫЙ ЭКРАН
+   ===================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 600px;
+  gap: 48px;
+  align-items: start;
+  padding: 56px 0 80px;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 22px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--soft-bg);
+  border: 1px solid var(--card-line);
+  font-size: 12px; font-weight: 700; color: var(--muted);
+}
+.hero-tag b { color: var(--pink); font-weight: 800; }
+.hero-tag .star { color: var(--pink); }
+
+h1 {
+  margin: 0;
+  font: 700 72px/1.05 var(--font-title);
+  letter-spacing: -1.5px;
+}
+.gradient-word {
+  background: linear-gradient(90deg, #ff5fa8, #c866e0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text p {
+  max-width: 540px;
+  margin: 24px 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--soft-bg);
+  border: 1px solid var(--card-line);
+  font-size: 13px; font-weight: 700;
+}
+.chip i { width: 8px; height: 8px; border-radius: 50%; }
+
+/* =====================================================
+   КАРТОЧКА КОНВЕРТЕРА
+   ===================================================== */
+.card {
+  position: relative;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+/* Карточка живёт в трёх состояниях: ready / loading / error.
+   Состояние написано в data-state, а эти правила прячут лишнее. */
+.card[data-state="ready"]   .when-loading,
+.card[data-state="ready"]   .when-error,
+.card[data-state="loading"] .when-ready,
+.card[data-state="loading"] .when-error,
+.card[data-state="error"]   .when-ready,
+.card[data-state="error"]   .when-loading { display: none; }
+
+.card-top { display: flex; align-items: center; justify-content: space-between; }
+.card-title { margin: 0; font: 600 18px var(--font-title); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px; font-weight: 800;
+}
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge-ok   { background: var(--green-bg);  color: var(--green); }
+.badge-wait { background: var(--yellow-bg); color: var(--yellow); }
+.badge-bad  { background: var(--red-bg);    color: var(--red); }
+
+/* ---------- Поля «Отдаю» и «Получаю» ---------- */
+.field {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 18px;
+  padding: 14px 16px 14px 20px;
+  border-radius: 20px;
+  background: var(--field-bg);
+  box-shadow: 0 6px 20px rgba(139, 108, 246, 0.08);
+}
+.field:has(.field-value:focus) { box-shadow: 0 0 0 3px rgba(139, 108, 246, 0.28); }
+.field-left { flex: 1; min-width: 0; }
+.field-label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+.field-value {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0; padding: 0;
+  border: 0; outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 40px/1.15 var(--font-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.field-value.dash { color: var(--muted); opacity: 0.6; }
+
+.currency-pill {
+  display: flex; align-items: center; gap: 10px;
+  flex: none;
+  max-width: 200px;
+  padding: 6px 12px 6px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.currency-pill:hover { filter: brightness(0.97); }
+.pill-text { min-width: 0; }
+.pill-text strong { display: block; font-size: 14px; font-weight: 800; line-height: 1.2; }
+.pill-text small  { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Кружок с символом валюты */
+.coin {
+  flex: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  font: 700 14px var(--font-title);
+}
+
+/* ---------- Кнопка «Поменять» ---------- */
+.swap-row { position: relative; display: grid; place-items: center; height: 46px; margin-top: 8px; }
+.swap-row::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: var(--line);
+}
+.swap-btn {
+  position: relative;
+  width: 40px; height: 40px;
+  border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+  box-shadow: 0 8px 18px rgba(139, 108, 246, 0.4);
+  cursor: pointer;
+  transition: transform 0.35s;
+}
+
+/* ---------- Загрузка (серые полоски) ---------- */
+.skeleton {
+  height: 30px; width: 160px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--skeleton-1) 25%, var(--skeleton-2) 50%, var(--skeleton-1) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+.skeleton.small { height: 10px; }
+
+/* ---------- Строка с курсом ---------- */
+.rate-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.rate-row b { font-weight: 800; }
+.rate-row .spark { color: #ffc94d; font-style: normal; margin-right: 4px; }
+.rate-row .muted { font-size: 12px; color: var(--muted); }
+
+/* ---------- Ошибка ---------- */
+.error-box {
+  display: flex; gap: 12px;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--error-box-bg);
+  border: 1px solid var(--error-box-line);
+}
+.error-icon {
+  flex: none;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: #ff5d8f; color: #fff;
+  font: 800 15px var(--font-title);
+}
+.error-box strong { display: block; font-size: 13px; font-weight: 800; }
+.error-box small  { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--error-text); }
+
+/* ---------- Главная кнопка ---------- */
+.main-btn {
+  width: 100%; height: 54px;
+  margin-top: 18px;
+  border: 0; border-radius: 999px;
+  background: linear-gradient(90deg, #ff6fa8, #8b6cf6);
+  color: #fff;
+  font: 800 16px var(--font-text);
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(255, 111, 168, 0.35);
+  transition: transform 0.15s, filter 0.15s;
+}
+.main-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.main-btn:disabled { cursor: progress; transform: none; filter: none; }
+.main-btn span { display: inline-flex; align-items: center; gap: 10px; }
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.note { margin: 14px 0 0; text-align: center; font-size: 11.5px; color: var(--muted); }
+
+/* ---------- Выпадающий список валют ---------- */
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  width: 270px;
+  max-width: 86vw;
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--menu-bg);
+  border: 1px solid var(--card-line);
+  box-shadow: 0 24px 50px rgba(80, 50, 160, 0.28);
+}
+.menu[hidden] { display: none; }
+.menu-search {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--pill-bg);
+  color: var(--muted);
+}
+.menu-search input {
+  flex: 1; min-width: 0;
+  border: 0; outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px var(--font-text);
+}
+.menu-list { display: flex; flex-direction: column; gap: 2px; max-height: 264px; margin-top: 8px; overflow-y: auto; }
+.menu-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0; border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.menu-item:hover  { background: var(--pill-bg); }
+.menu-item.active { background: rgba(255, 111, 168, 0.15); }
+.menu-item .item-text { min-width: 0; }
+.menu-item strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.2; }
+.menu-item small  { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-item .check { flex: none; margin-left: auto; color: var(--pink); }
+.menu-empty { margin: 14px 8px; font-size: 13px; color: var(--muted); }
+
+/* =====================================================
+   ПОПУЛЯРНЫЕ ПАРЫ и КАК ЭТО РАБОТАЕТ
+   ===================================================== */
+.section { padding: 36px 0; }
+.section-label { font-size: 12px; font-weight: 800; color: var(--pink); letter-spacing: 0.4px; }
+.section h2 { margin: 2px 0 8px; font: 700 32px var(--font-title); letter-spacing: -0.5px; }
+.section-sub { margin: 0 0 26px; font-size: 14px; color: var(--muted); }
+
+.pairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.pair-card {
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid var(--card-line);
+  background: var(--soft-bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(139, 108, 246, 0.14);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.pair-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(139, 108, 246, 0.24); }
+.pair-top { display: flex; align-items: center; gap: 10px; }
+.coins { display: flex; }
+.coins .coin { width: 28px; height: 28px; font-size: 13px; }
+.coins .coin + .coin { margin-left: -9px; box-shadow: 0 0 0 2px var(--menu-bg); }
+.pair-name { min-width: 0; }
+.pair-name strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.2; }
+.pair-name small  { display: block; font-size: 11px; color: var(--muted); }
+.change { margin-left: auto; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.change.up   { background: var(--green-bg); color: var(--green); }
+.change.down { background: var(--red-bg);   color: var(--red); }
+.pair-rate { margin: 16px 0 2px; font: 700 34px var(--font-title); letter-spacing: -0.5px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.step {
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--card-line);
+  background: var(--soft-bg);
+}
+.step-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  font: 700 16px var(--font-title);
+}
+.step:nth-child(1) .step-num { background: linear-gradient(135deg, #ff8fc0, #ff6fa8); }
+.step:nth-child(2) .step-num { background: linear-gradient(135deg, #a78bfa, #7c5cf0); }
+.step:nth-child(3) .step-num { background: linear-gradient(135deg, #5ad4e6, #33b5d9); }
+.step h3 { margin: 16px 0 8px; font: 700 17px var(--font-title); }
+.step p  { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+/* =====================================================
+   ПОДВАЛ
+   ===================================================== */
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 48px;
+  padding: 28px 0;
+  border-radius: 40px 40px 0 0;
+  background: var(--soft-bg);
+}
+.footer .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.footer strong { display: block; font: 700 16px var(--font-title); }
+.footer small, .footer span { font-size: 12px; color: var(--muted); }
+
+/* =====================================================
+   ТЕЛЕФОНЫ И ПЛАНШЕТЫ
+   ===================================================== */
+@media (max-width: 1100px) {
+  .container { padding: 0 32px; }
+  .hero { grid-template-columns: 1fr; gap: 40px; padding-bottom: 56px; }
+  .card { max-width: 640px; }
+  h1 { font-size: 60px; }
+  .pairs { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .container { padding: 0 18px; }
+  h1 { font-size: 44px; letter-spacing: -1px; }
+  .hero-text p { font-size: 16px; }
+  .card { padding: 20px; border-radius: 24px; }
+  .field { padding: 12px 12px 12px 16px; }
+  .field-value { font-size: 30px; }
+  .currency-pill { max-width: 150px; }
+  .pairs { gap: 12px; }
+  .pair-rate { font-size: 28px; }
+  .steps { grid-template-columns: 1fr; }
+  .section h2 { font-size: 26px; }
+  .footer .container { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 420px) {
+  .pairs { grid-template-columns: 1fr; }
+}
+
+/* Если у человека в системе включено «уменьшить анимацию» — выключаем её */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
