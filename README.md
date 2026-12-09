@@ -88,4 +88,4 @@ WEB_2/
 
 ## Автор
 
-**Кадырбаев Бакдолот**<img width="1911" height="948" alt="Снимок экрана 2026-12-09 182639" src="https://github.com/user-attachments/assets/c0ed5da1-4d36-43a5-8901-2c9e4255abe4" />
+**Кадырбаев Бакдолот**
