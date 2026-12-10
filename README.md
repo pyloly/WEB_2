@@ -4,10 +4,10 @@
 
 ## Ссылки
 
-- **Сайт:** [клик!](https://pyloly.github.io/WEB_2/)
-- **Репозиторий:** [клик!](https://github.com/pyloly/WEB_2)
-- **Макет Figma:** [открыть макет](https://www.figma.com/design/GiT5KfVpTGhVZkhI8SWjbb/%D0%9A%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82%D0%B5%D1%80-%D0%B2%D0%B0%D0%BB%D1%8E%D1%82--%D0%B0%D0%BD%D0%B8%D0%BC%D0%B5-%D1%81%D1%82%D0%B8%D0%BB%D1%8C-?t=9W7miDESg2UYVXM9-1)
-- **Презентация:**[открыть](https://canva.link/q8qzpe5e0syovnj)
+- **Сайт: ** [клик!](https://pyloly.github.io/WEB_2/)
+- **Репозиторий: ** [клик!](https://github.com/pyloly/WEB_2)
+- **Макет Figma: ** [открыть макет](https://www.figma.com/design/GiT5KfVpTGhVZkhI8SWjbb/%D0%9A%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82%D0%B5%D1%80-%D0%B2%D0%B0%D0%BB%D1%8E%D1%82--%D0%B0%D0%BD%D0%B8%D0%BC%D0%B5-%D1%81%D1%82%D0%B8%D0%BB%D1%8C-?t=9W7miDESg2UYVXM9-1)
+- **Презентация: **[открыть](https://canva.link/q8qzpe5e0syovnj)
 
 ## Возможности
 
